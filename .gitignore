@@ -1,0 +1,9 @@
+# Node modules, logs, OS files
+*.log
+*.tmp
+.DS_Store
+
+# Docker volumes / data
+esdata/
+nginxlogs/
+filebeat/data/

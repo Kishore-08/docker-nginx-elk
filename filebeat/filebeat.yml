@@ -1,0 +1,19 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/*.log  # This assumes that Nginx logs are mounted in /var/log/nginx inside the container
+      # Adjust path if necessary based on your setup
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  username: "elastic"
+  password: "changeme%"
+
+setup:
+  template:
+    name: "filebeat"
+    pattern: "filebeat-*"
+    
+logging:
+  level: debug
