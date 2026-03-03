@@ -11,6 +11,7 @@ services:
       - "9200:9200"
     volumes:
       - esdata:/usr/share/elasticsearch/data
+    image: kishorekuruba08/nginx-elk-elasticsearch:1.0
 
   kibana:
     build: ./kibana
@@ -19,6 +20,7 @@ services:
       - "5601:5601"
     depends_on:
       - elasticsearch
+    image: kishorekuruba08/nginx-elk-kibana:1.0
 
   nginx:
     build: ./nginx
@@ -26,7 +28,8 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./nginx/logs:/var/log/nginx 
+      - ./nginx/logs:/var/log/nginx \
+    image: kishorekuruba08/nginx-elk-nginx:1.0
 
   filebeat:
     build: ./filebeat
@@ -37,6 +40,7 @@ services:
     depends_on:
       - elasticsearch
       - nginx
+    image: kishorekuruba08/nginx-elk-filebeat:1.0
 
 volumes:
   esdata:
